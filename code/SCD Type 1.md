@@ -5,6 +5,14 @@
 * Answers: *"What is the value NOW?"* · Loses: everything before
 * Use for: corrections, attributes where only the latest value matters
 
+## Context (so future-me remembers)
+
+* **Dataset:** `customers` — `cust_id` (business key), `customer_name`, `city`, `email`, `loyalty_tier` — all STRING, 6 customers (C001–C006). **The same dataset runs through all three SCD cards — one story, three endings.**
+* **Table:** `workspace.default.dim_customers`
+* **The story:** the next extract arrived — Priya moved Pune → Mumbai, Arjun's email changed, Vikram SILVER → GOLD, C009 brand-new. One MERGE later: 7 rows, all latest values — and **Priya's Pune is gone forever**. That's Type 1.
+* **Numbers that prove it:** after merge 7 rows · C002 Mumbai · C005 GOLD · C009 in · re-run shows **0 updated** (idempotent)
+* **Next card:** the **SCD Type 2** card applies the *same extract* to the *same customers* — same move, opposite outcome: Pune **remembered**.
+
 ## The MERGE pattern (the core skill)
 
 ```sql
